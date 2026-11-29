@@ -1,0 +1,27 @@
+# Line ends and binary files: the same bytes on Linux, Windows and macOS.
+#
+# Without this file, a git for Windows with "core.autocrlf=true" (what its
+# installer proposes) writes every text file into the working folder with
+# CR LF line ends. Scripts, lists of checksums and generated headers then
+# differ from machine to machine.
+
+# Text: LF in the working folder on every system, and LF in the repository.
+# Git decides by the content what is text. A text file that an editor saved
+# with CR LF is turned back to LF when it is committed. The six files of the
+# bundled SDL that are stored with CR LF stay as they are: git leaves a file
+# alone that already has CR LF in the repository.
+* text=auto eol=lf
+
+# Never text, whatever the bytes look like. The pictures are reference values:
+# their checksums are compared between machines.
+*.png  binary
+*.ppm  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.bmp  binary
+*.ico  binary
+*.xcf  binary
+*.pdf  binary
+*.zip  binary
+*.gz   binary

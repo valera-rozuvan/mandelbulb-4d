@@ -8,47 +8,65 @@ a lot remains to be done
 
 artistic tool for 3D fractal generation, including the Mandelbulb
 
-## Introduction
+![Mandelbulb 4D showing a finished render](img/screenshot_frontend.png)
 
-![Mandelbulb 4D v0.0.5](img/screenshot_v0.0.5.png)
+`mb4d_gui` is the application: you set the parameters of a picture in its
+window and press "Render". The picture is calculated by a renderer of two
+programs, `mb4d_server` and `mb4d_client`, on this machine or on several
+machines together. Every machine produces exactly the same pixels, whatever
+its system, compiler or processor.
 
-This project was born from the discussion [Remake of MB3D](http://www.fractalforums.com/mandelbulb-3d/mb3d-v2/) over at [Fractal Forums](http://www.fractalforums.com/). For the theory, please read [Mandelbulb (From Wikipedia, the free encyclopedia)](https://en.wikipedia.org/wiki/Mandelbulb).
-
-## Similar projects
-
-- [Mandelbulber v2](https://github.com/buddhi1980/mandelbulber2)
-- [Mandelbulb3D](https://github.com/thargor6/mb3d)
-- [Fragmentarium](https://github.com/Syntopia/Fragmentarium)
+**User manual: <https://valera-rozuvan.github.io/mandelbulb-4d/>** - building
+on Linux, macOS and Windows, the application with screenshots, every parameter
+with test renders, and the stand-alone renderer.
 
 ## Build instructions
 
-Currently this is a work in progress. On windows, I build binaries using cmake and MinGW-64-bit (from RubenVB for
-[64-bit Windows target](http://sourceforge.net/projects/mingw-w64/files/Toolchains)). On Linux, I build using cmake and
-the GCC collection. On Mac OS, I build using cmake and the command line developer tools. Most libraries are included as
-part of the source. You need to make sure you have OpenCL development files (headers) on your system.
-Also, on a Debian-based Linux distribution, you should install the following dependencies:
+All third-party libraries are part of this repository (see
+[src/external](./src/external/README.md)) and are compiled along with the
+programs. The only things you need to install are
+[CMake](https://cmake.org/download/) 3.16 or newer and the C/C++ compiler of
+your platform:
+
+| System | Compiler |
+| --- | --- |
+| Linux | GCC (`gcc`, `g++`) and `make` |
+| macOS | Clang - the Xcode command line tools (`xcode-select --install`) |
+| Windows | MSVC - Visual Studio or the Build Tools, with the "Desktop development with C++" workload |
+
+On Debian, Ubuntu and the systems based on them, the Linux line is
+`sudo apt install git cmake gcc g++ make`; on Fedora it is
+`sudo dnf install git cmake gcc gcc-c++ make`.
+
+The steps are the same on every system:
 
 ```
-sudo apt-get install build-essential gcc g++ make automake autoconf cmake\
-  libgl1-mesa-dev ocl-icd-opencl-dev libglfw3-dev libxinerama-dev libxcursor-dev\
-  freeglut3-dev libboost-random-dev
-```
-
-Sample steps to build on Linux:
-
-```
-  git clone __ADDRESS_OF_THIS_REPO__
+  git clone https://github.com/valera-rozuvan/mandelbulb-4d
   cd mandelbulb-4d
-  mkdir build
-  cd build
 
-  cmake ../src
-  make -j 4
-
-  cp ../src/hello.cl .
-
-  ./mb4d_gui
+  cmake -S . -B build
+  cmake --build build --config Release
 ```
+
+On Windows, run these from a "Developer PowerShell for VS" (or any terminal,
+if CMake finds Visual Studio on its own).
+
+The build leaves three programs side by side in `build/bin` (on Windows in
+`build\bin\Release`): `mb4d_gui`, `mb4d_client` and `mb4d_server`. Start the
+first one:
+
+```
+  ./build/bin/mb4d_gui                 # Linux, macOS
+  .\build\bin\Release\mb4d_gui.exe    # Windows
+```
+
+A render needs at least one server: on the "Servers" tab, "Start server" runs
+one on this machine. Then press "Render".
+
+The renderer's two programs can also be built on their own, each by one
+compiler command: see
+[Building the renderer on its own](https://valera-rozuvan.github.io/mandelbulb-4d/renderer/one-line-build.html)
+in the manual.
 
 Cheers!
 
@@ -60,12 +78,11 @@ The project `'mandelbulb-4d'` is licensed under the MIT License.
 
 See [LICENSE](./LICENSE) for more details.
 
-The latest source code can be retrieved from one of several mirrors:
+The bundled libraries keep their own licenses: see
+[src/external](./src/external/README.md) and
+[experiment/n1k12/LICENSE.txt](./experiment/n1k12/LICENSE.txt).
 
-1. [github.com/valera-rozuvan/mandelbulb-4d](https://github.com/valera-rozuvan/mandelbulb-4d)
+The latest source code is at
+[github.com/valera-rozuvan/mandelbulb-4d](https://github.com/valera-rozuvan/mandelbulb-4d).
 
-2. [gitlab.com/valera-rozuvan/mandelbulb-4d](https://gitlab.com/valera-rozuvan/mandelbulb-4d)
-
-3. [git.rozuvan.net/mandelbulb-4d](https://git.rozuvan.net/mandelbulb-4d)
-
-Copyright (c) 2016-2022 [Valera Rozuvan](https://valera.rozuvan.net/)
+Copyright (c) 2016-2026 [Valera Rozuvan](https://valera.rozuvan.net/)

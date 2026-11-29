@@ -28,15 +28,68 @@
 *.out
 *.app
 
-# Build directory
+# What Visual C++ leaves next to a program (debug information, linker files)
+*.pdb
+*.ilk
+*.exp
+*.idb
+
+# Debug symbols of a macOS build
+*.dSYM/
+
+# Build directories
 build/
+build-*/
+# ... those of Visual Studio ("Open folder") and of CLion
+/out/
+/cmake-build-*/
+# ... and what a refused in-source "cmake ." leaves in the top folder
+/CMakeCache.txt
+/CMakeFiles/
 
 # Build executables
 src/mb4d_gui/mb4d_gui
+# The renderers when they are built on their own, by one compiler command
+# each (no extension on Linux and macOS)
+/experiment/n1k12/server
+/experiment/n1k12/client
+/experiment/e9p27/shpbr
+
+# Rendered images, 4 to 6 MB each. A relative "Output image" (render.png)
+# and the client's default (inside_the_globe.png) land in the folder the
+# program is started from. The images that belong to the repository are in
+# img/ and in subfolders of experiment/, which these lines do not reach.
+/*.png
+/*.ppm
+/experiment/n1k12/*.png
+/experiment/n1k12/*.ppm
 
 # Mac OS related
 .DS_Store
+._*
+.AppleDouble
 
+# Windows related
+Thumbs.db
+[Dd]esktop.ini
 
-# Boost library sources
-src/external/boost*
+# Linux related
+*~
+.directory
+.Trash-*
+
+# IDE / editor files
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+/CMakeSettings.json
+/compile_commands.json
+/.cache/
+*.code-workspace
+*.swp
+*.swo
+
+# Left behind by patch and merge tools
+*.orig
+*.rej
